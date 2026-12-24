@@ -1,70 +1,202 @@
-# PriceWise – House Price Prediction
+# 🏡 PriceWise – House Price Prediction
 
-## Project Overview
-PriceWise is a beginner-level Machine Learning project that predicts California house values using Linear Regression.
+A Machine Learning project that predicts median house values using housing-related features from the California Housing Dataset. This project explores different regression algorithms, compares their performance, and selects the best-performing model.
 
-This project was developed as part of Week 1 of my Machine Learning Internship at SkillMe.
+## 📌 Project Overview
 
-## Objective
-To explore the California Housing dataset, understand the relationship between housing features and prices, and build a regression model that performs better than a simple average-price baseline.
+PriceWise aims to estimate house prices using features such as median income, house age, average rooms, population, and geographical location.
 
-## Technologies Used
+The project follows a complete machine learning workflow, starting from data exploration and preprocessing to model training, evaluation, feature engineering, and model saving.
+
+## 🎯 Objectives
+
+- Understand and analyze the housing dataset.
+- Perform data preprocessing and train-test splitting.
+- Build regression models for house price prediction.
+- Compare multiple machine learning algorithms.
+- Evaluate models using MAE, RMSE, and R².
+- Perform feature engineering to investigate performance improvements.
+- Save the best-performing model for future predictions.
+
+## 📂 Dataset
+
+**Dataset:** California Housing Dataset
+
+**Source:** Scikit-learn
+
+The dataset contains 20,640 records and 8 input features.
+
+### Features
+
+| Feature | Description |
+|---|---|
+| MedInc | Median income |
+| HouseAge | Median house age |
+| AveRooms | Average rooms |
+| AveBedrms | Average bedrooms |
+| Population | Block population |
+| AveOccup | Average household occupancy |
+| Latitude | Geographic latitude |
+| Longitude | Geographic longitude |
+
+**Target variable:** `MedHouseVal` – Median house value, measured in units of $100,000.
+
+## 🛠️ Technologies Used
+
 - Python
+- Google Colab
 - Pandas
 - NumPy
 - Matplotlib
-- Seaborn
 - Scikit-learn
-- Google Colab
+- Joblib
 
-## Dataset
-California Housing Dataset provided by Scikit-learn.
+## 📅 Project Development
 
-The dataset contains eight input features, including median income, house age, average rooms, population, latitude and longitude.
+### Week 1 – Data Preparation and Baseline Modeling
 
-Target variable: MedHouseVal.
+Activities:
+- Loaded the California Housing Dataset.
+- Explored dataset structure and statistical information.
+- Checked for missing values.
+- Separated input features and target variable.
+- Performed an 80:20 train-test split.
+- Built a baseline prediction model.
+- Trained a Linear Regression model.
+- Evaluated model performance using MAE, RMSE, and R².
 
-## Project Workflow
-1. Imported the required Python libraries.
-2. Loaded and explored the California Housing dataset.
-3. Analyzed the dataset using descriptive statistics.
-4. Created histograms and scatter plots.
-5. Split the data into 80% training and 20% testing.
-6. Created an average-price baseline.
-7. Trained a Linear Regression model.
-8. Evaluated both models using MAE.
-9. Visualized actual versus predicted house prices.
-10. Calculated RMSE and R².
+**Week 1 Results:**
 
-## Model Evaluation
-The model is evaluated using:
-- MAE (Mean Absolute Error)
-- RMSE (Root Mean Squared Error)
-- R² Score
+| Metric | Result |
+|---|---:|
+| Baseline MAE | 0.9061 |
+| Linear Regression MAE | 0.5332 |
+| Linear Regression RMSE | 0.7456 |
+| Linear Regression R² | 0.5758 |
 
-**Actual results:**
-- Baseline MAE: [Enter your result]
-- Linear Regression MAE: [Enter your result]
-- RMSE: [Enter your result]
-- R² Score: [Enter your result]
+### Week 2 – Advanced Model Development
 
-## Key Observations
-- Median income shows a positive relationship with house prices.
-- House age has a less direct relationship with house prices.
-- The dataset has a house-value cap of $500,000.
+Activities:
+- Implemented Decision Tree Regression.
+- Compared Decision Trees with different maximum depths.
+- Developed a Random Forest Regression model.
+- Performed 5-fold cross-validation.
+- Compared model performance.
+- Introduced a new feature called `BedroomRatio`.
+- Evaluated whether feature engineering improved prediction accuracy.
+- Selected and saved the best-performing model.
 
-## Limitation
-The dataset contains capped house values, so the model may not accurately represent properties worth more than $500,000.
+**Models Evaluated:**
 
-## How to Run
-1. Open the notebook in Google Colab.
-2. Run all cells from top to bottom.
-3. Review the visualizations and evaluation results.
+1. Linear Regression
+2. Decision Tree Regression
+3. Random Forest Regression
+4. Random Forest with BedroomRatio
 
-## Author
-Aadith Ganesh
+## 📊 Model Performance Comparison
 
-Machine Learning Internship – SkillMe
+| Model | Test MAE |
+|---|---:|
+| Linear Regression | 0.5332 |
+| Decision Tree (Depth 10) | 0.4332 |
+| Random Forest | **0.3459** |
+| Random Forest + BedroomRatio | 0.3459 |
 
-## Project Status
-Week 1 – Completed
+**Best Model:** Random Forest Regressor
+
+The original Random Forest achieved the lowest test MAE of approximately 0.3459, equivalent to approximately $34,589.
+
+### 5-Fold Cross-Validation Results
+
+| Model | Mean CV MAE |
+|---|---:|
+| Linear Regression | 0.5291 |
+| Decision Tree | 0.4233 |
+| Random Forest | **0.3479** |
+
+Random Forest achieved the lowest mean cross-validation MAE among the evaluated models.
+
+## 🔍 Feature Engineering
+
+A new feature was created:
+
+`BedroomRatio = AveBedrms / AveRooms`
+
+The objective was to investigate whether the proportion of bedrooms relative to rooms could improve prediction performance.
+
+However, the new feature did not improve the model:
+
+- Original Random Forest MAE: 0.345891
+- Random Forest with BedroomRatio MAE: 0.345910
+
+Therefore, the original eight-feature Random Forest model was selected.
+
+## 💾 Final Model
+
+The selected Random Forest model was saved using Joblib.
+
+**Model filename:** `price_model.joblib`
+
+The saved model can be loaded and used to generate predictions on new housing data, provided the same eight input features and their original column order are supplied.
+
+## 🚀 How to Run the Project
+
+1. Clone this repository:
+
+   ```bash
+   git clone YOUR_GITHUB_REPOSITORY_URL
+   ```
+
+2. Install the required libraries:
+
+   ```bash
+   pip install numpy pandas matplotlib scikit-learn joblib
+   ```
+
+3. Open the project notebook in Google Colab or Jupyter Notebook.
+
+4. Execute the notebook cells in sequence.
+
+5. Load the saved model:
+
+   ```python
+   import joblib
+
+   model = joblib.load("price_model.joblib")
+   ```
+
+6. Generate predictions using a DataFrame containing the eight original input features.
+
+## 📈 Evaluation Metrics
+
+- **MAE (Mean Absolute Error):** Measures the average absolute difference between actual and predicted values.
+- **RMSE (Root Mean Squared Error):** Measures prediction error while giving greater weight to larger errors.
+- **R² Score:** Measures how much variation in the target variable is explained by the model.
+
+## 🔮 Future Improvements
+
+- Perform hyperparameter tuning using GridSearchCV or RandomizedSearchCV.
+- Explore additional feature engineering techniques.
+- Build an interactive house price prediction web application using Streamlit.
+- Improve model generalization through more robust validation.
+- Evaluate the model on an independent dataset.
+
+## 📝 Conclusion
+
+PriceWise demonstrates the application of machine learning regression techniques to housing price estimation.
+
+Through systematic model comparison and five-fold cross-validation, Random Forest emerged as the best-performing model among the evaluated algorithms. Feature engineering using BedroomRatio was also investigated, but it did not provide a performance improvement.
+
+The project provided practical experience in data analysis, regression modeling, model evaluation, feature engineering, and model persistence.
+
+## 👨‍💻 Author
+
+**Aadith Ganesh**
+
+Artificial Intelligence and Machine Learning
+
+Manakula Vinayagar Institute of Technology
+
+---
+
+*Developed as part of the SkillMe Internship Project.*
